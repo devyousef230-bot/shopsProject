@@ -1,129 +1,124 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d1c">
-<title>آزمایشگاه صدا و نمودار توابع</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>نمودارخانه | تجربه‌ی تابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090d1c;--panel:#111a2d;--line:#253451;--muted:#9aabc5;--cyan:#62e6dc;--violet:#a78bfa;--pink:#fb83bd}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2850 0,transparent 42%),var(--bg);color:#eef4ff;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.hero{text-align:center;margin:10px auto 28px}.eyebrow{color:var(--cyan);font-size:13px;letter-spacing:1px}.hero h1{font-size:clamp(25px,4vw,42px);line-height:1.4;margin:8px 0}.hero p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(280px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,#141f35,#0f1729);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0003}.panel h2{font-size:18px;margin:0 0 14px}.graph-panel{grid-row:span 2}.canvas-wrap{position:relative;background:#080e1b;border:1px solid #263653;border-radius:14px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1.65;touch-action:pan-y}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;background:var(--cyan)}
-label{display:block;color:#cbd7eb;font-size:13px;margin:10px 0 6px}input,select{width:100%;background:#091224;border:1px solid #344765;border-radius:10px;padding:12px;color:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:11px;padding:10px 16px;font:inherit;font-weight:bold;cursor:pointer;background:var(--cyan);color:#07141b}button.secondary{background:#263653;color:#e8f0ff}button.pink{background:var(--pink);color:#25101b}button:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:12px;color:var(--muted);margin-top:8px}.examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{font-size:12px;padding:5px 10px;border:1px solid #344765;border-radius:20px;color:#c8d7ed;cursor:pointer;background:#111d31}.chip:hover{border-color:var(--cyan)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0b1425;border:1px solid #263653;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:15px;direction:ltr;display:block;text-align:right;overflow-wrap:anywhere}.sound-wave{width:100%;height:72px;background:#091224;border-radius:12px;border:1px solid #263653;margin-top:12px}.sound-note{color:var(--muted);font-size:12px;margin:8px 0 0}.status{min-height:25px;color:#ffb6ca;font-size:12px;margin-top:8px}.footer{text-align:center;color:#72829d;font-size:11px;margin-top:24px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.graph-panel{grid-row:auto}.wrap{padding:18px 12px 40px}.panel{padding:16px}}@media(max-width:420px){.row{grid-template-columns:1fr}.canvas-wrap canvas{aspect-ratio:1.15}}
+:root{color-scheme:dark;--bg:#000;--panel:#080b08;--panel2:#0d110d;--line:#202820;--muted:#8c998b;--ink:#eff5ed;--acid:#b6ff00;--acid2:#83c900;--red:#ff6b6b}
+*{box-sizing:border-box}html{background:#000}body{margin:0;background:#000;color:var(--ink);font-family:"Vazirmatn",sans-serif;line-height:1.8}
+button,input,select{font:inherit}.shell{max-width:1320px;margin:auto;padding:26px 24px 60px}
+.topline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;color:var(--muted);font-size:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:-.4px}.mark{width:11px;height:11px;background:var(--acid);border-radius:2px;box-shadow:0 0 18px #b6ff0066;transform:rotate(45deg)}
+.hero{padding:42px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:24px}.kicker{color:var(--acid);font-size:11px;font-weight:700;letter-spacing:2px}.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.35;margin:7px 0 5px;letter-spacing:-1.5px}.hero p{margin:0;color:var(--muted);font-size:14px}.hero-note{font-size:11px;color:var(--muted);border-right:2px solid var(--acid);padding-right:12px;max-width:190px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.78fr);gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:5px}.plot-panel{padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-head h2,.section-title{font-size:14px;font-weight:700;margin:0}.micro{font-size:10px;color:var(--muted)}
+.plot-wrap{position:relative;background:#020402;border:1px solid #202a1c;overflow:hidden}.plot-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1.58;touch-action:none;cursor:grab}.plot-wrap canvas.dragging{cursor:grabbing}
+.plot-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}.tool-btn{border:1px solid #303b2a;background:#0a0e08;color:#d9e4d3;padding:5px 11px;border-radius:3px;font-size:11px;cursor:pointer}.tool-btn:hover{border-color:var(--acid);color:var(--acid)}.zoom-readout{font-size:10px;color:var(--muted);margin-right:auto;direction:ltr}
+.side{display:grid;gap:12px}.block{padding:17px}.block-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}.number{font-size:10px;color:#000;background:var(--acid);font-weight:800;width:22px;height:22px;display:grid;place-items:center;border-radius:2px}.section-title{font-size:13px}
+label{display:block;color:#aab5a5;font-size:11px;margin:10px 0 5px}input,select{width:100%;border:1px solid #303a2b;background:#030503;color:var(--ink);border-radius:3px;padding:9px 10px;outline:none;font-size:12px}input:focus,select:focus{border-color:var(--acid)}input[dir=ltr]{text-align:left}
+.function-input{font-family:ui-monospace,monospace;font-size:15px;color:var(--acid);direction:ltr;text-align:left;padding:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;gap:7px;margin-top:12px}.btn{border:1px solid var(--acid);background:var(--acid);color:#050700;padding:8px 14px;font-size:11px;font-weight:800;cursor:pointer;border-radius:3px}.btn:hover{background:#d0ff5b}.btn.ghost{background:transparent;color:var(--acid);border-color:#3b4a2a}.btn.ghost:hover{background:#141d08}
+.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid #293326;background:#090d08;color:#aebaa6;padding:4px 9px;font-size:10px;border-radius:2px;cursor:pointer}.chip:hover,.chip.active{color:var(--acid);border-color:var(--acid)}
+.error{min-height:20px;color:var(--red);font-size:10px;margin-top:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{background:#030503;border:1px solid #1e271b;padding:9px}.stat small{display:block;color:var(--muted);font-size:9px}.stat strong{display:block;color:var(--acid);font:500 13px ui-monospace,monospace;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.wave{display:block;width:100%;height:58px;background:#030503;border:1px solid #1e271b;margin-top:10px}.hint{color:var(--muted);font-size:10px;margin:9px 0 0}.footer{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;display:flex;justify-content:space-between;gap:10px;color:#687363;font-size:10px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.hero{padding-top:30px}.hero-note{display:none}}@media(max-width:520px){.shell{padding:15px 12px 35px}.plot-panel,.block{padding:13px}.plot-wrap canvas{aspect-ratio:1.12}.topline{font-size:10px}.footer{flex-direction:column}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<header class="hero"><div class="eyebrow">MATH × SOUND LAB</div><h1>آزمایشگاه شنیداری توابع</h1><p>تابع را بنویس، نمودارش را ببین و امضای صوتی‌اش را بشنو!</p></header>
-<div class="layout">
-<section class="panel graph-panel">
-<h2>نمودار تابع</h2>
-<div class="canvas-wrap"><canvas id="graph" width="1000" height="610" aria-label="نمودار تابع"></canvas></div>
-<div class="legend"><span><i class="dot"></i>نمودار تابع</span><span>خطوط کم‌رنگ: شبکه مختصات</span></div>
-<div class="hint">برای دیدن بخش‌های دیگر نمودار، بازه محور x را تغییر بده.</div>
-</section>
-<section class="panel">
-<h2>۱. تابع خودت را وارد کن</h2>
-<label for="expression">f(x) =</label><input id="expression" value="sin(x)" autocomplete="off" spellcheck="false" dir="ltr">
-<div class="row"><div><label for="xmin">شروع محور x</label><input id="xmin" type="number" value="-10" step="1" dir="ltr"></div><div><label for="xmax">پایان محور x</label><input id="xmax" type="number" value="10" step="1" dir="ltr"></div></div>
-<div class="actions"><button id="draw">رسم تابع</button><button class="secondary" id="reset">بازنشانی</button></div>
-<div class="examples"><span class="chip" data-f="x^2">x²</span><span class="chip" data-f="sin(x)">sin(x)</span><span class="chip" data-f="cos(x)">cos(x)</span><span class="chip" data-f="2*x+3">2x + 3</span><span class="chip" data-f="x^3-3*x">x³ − 3x</span><span class="chip" data-f="sqrt(abs(x))">√|x|</span></div>
-<div class="status" id="error" role="status"></div>
-</section>
-<section class="panel">
-<h2>۲. صدای تابع</h2>
-<label for="soundMode">روش تبدیل نمودار به صدا</label><select id="soundMode"><option value="pitch">مقدار تابع ← زیر و بمی صدا</option><option value="amplitude">مقدار تابع ← بلندی صدا</option></select>
-<div class="row"><div><label for="duration">مدت صدا (ثانیه)</label><input id="duration" type="number" min="1" max="12" value="5"></div><div><label for="volume">بلندی صدا</label><input id="volume" type="number" min="0.05" max="1" step="0.05" value="0.35"></div></div>
-<div class="actions"><button class="pink" id="play">▶ شنیدن تابع</button><button class="secondary" id="stop">■ توقف</button></div>
-<canvas class="sound-wave" id="wave" width="900" height="120"></canvas>
-<p class="sound-note">در حالت زیر و بمی، بالا و پایین رفتن نمودار به تغییر فرکانس شنیداری تبدیل می‌شود. در حالت بلندی، مقدار تابع شدت موج را تغییر می‌دهد.</p>
-<div class="status" id="audioStatus"></div>
-</section>
-<section class="panel">
-<h2>۳. ویژگی‌های پیدا شده</h2>
-<div class="stats">
-<div class="stat"><small>ریشه‌های تقریبی در بازه</small><strong id="roots">—</strong></div>
-<div class="stat"><small>بیشترین مقدار نمونه‌برداری</small><strong id="maximum">—</strong></div>
-<div class="stat"><small>کمترین مقدار نمونه‌برداری</small><strong id="minimum">—</strong></div>
-<div class="stat"><small>دامنه x</small><strong id="range">—</strong></div>
+<main class="shell">
+<div class="topline"><div class="brand"><i class="mark"></i> نمودارخانه <span style="color:#6d7868;font-weight:400">/ MATH SOUND LAB</span></div><span>آزمایش تعاملی توابع · نسخه ۰۲</span></div>
+<header class="hero"><div><div class="kicker">FUNCTIONS, IN MOTION</div><h1>هر تابع، یک جهان تازه</h1><p>فرمولت را وارد کن؛ نمودار را جابه‌جا کن، زوم کن و صدایش را بشنو.</p></div><div class="hero-note">نمایش زنده‌ی تابع در یک صفحه‌ی تعاملی</div></header>
+<div class="workspace">
+<section class="panel plot-panel">
+<div class="panel-head"><h2>صفحه‌ی مختصات</h2><span class="micro" id="viewLabel">نمای استاندارد</span></div>
+<div class="plot-wrap"><canvas id="graph" width="1200" height="760" aria-label="نمودار تعاملی تابع"></canvas></div>
+<div class="plot-tools">
+<button class="tool-btn" id="zoomIn" title="بزرگ‌نمایی">＋ زوم</button><button class="tool-btn" id="zoomOut" title="کوچک‌نمایی">－ زوم</button><button class="tool-btn" id="fit">↔ تنظیم نما</button><button class="tool-btn" id="center">◎ مرکز</button><span class="zoom-readout" id="zoomLevel">100%</span>
 </div>
-<p class="sound-note">ویژگی‌ها با نمونه‌برداری عددی تخمین زده می‌شوند؛ بنابراین ممکن است ریشه‌ها یا اکسترمم‌های دقیق همه توابع پیدا نشوند.</p>
+<div class="micro" style="margin-top:8px">راهنما: با کشیدن نمودار آن را حرکت بده؛ با چرخ ماوس یا دو انگشت زوم کن. در موبایل هم می‌توانی نمودار را لمس و جابه‌جا کنی.</div>
 </section>
+<aside class="side">
+<section class="panel block">
+<div class="block-head"><span class="number">۰۱</span><h2 class="section-title">تعریف تابع</h2></div>
+<label for="expression">عبارت ریاضی f(x)</label><input class="function-input" id="expression" value="sin(x)" autocomplete="off" spellcheck="false">
+<div class="grid2"><div><label for="xmin">ابتدای بازه‌ی x</label><input id="xmin" type="number" value="-10" step="1" dir="ltr"></div><div><label for="xmax">انتهای بازه‌ی x</label><input id="xmax" type="number" value="10" step="1" dir="ltr"></div></div>
+<div class="actions"><button class="btn" id="draw">رسم نمودار</button><button class="btn ghost" id="reset">بازنشانی</button></div>
+<div class="examples"><button class="chip" data-f="x^2">x²</button><button class="chip" data-f="sin(x)">sin x</button><button class="chip" data-f="cos(x)">cos x</button><button class="chip" data-f="2*x+3">2x + 3</button><button class="chip" data-f="x^3-3*x">x³ − 3x</button><button class="chip" data-f="sqrt(abs(x))">√|x|</button></div>
+<div class="error" id="error" role="status"></div>
+</section>
+<section class="panel block">
+<div class="block-head"><span class="number">۰۲</span><h2 class="section-title">تبدیل نمودار به صدا</h2></div>
+<label for="soundMode">شیوه‌ی صداگذاری</label><select id="soundMode"><option value="pitch">مقدار تابع ← زیر و بمی</option><option value="amplitude">مقدار تابع ← بلندی صدا</option></select>
+<div class="grid2"><div><label for="duration">مدت (ثانیه)</label><input id="duration" type="number" min="1" max="12" value="5"></div><div><label for="volume">بلندی صدا</label><input id="volume" type="number" min=".05" max="1" step=".05" value=".35"></div></div>
+<div class="actions"><button class="btn" id="play">▶ پخش صدا</button><button class="btn ghost" id="stop">■ توقف</button></div>
+<canvas class="wave" id="wave" width="900" height="140"></canvas><p class="hint" id="audioStatus">صدا، نگاشتی شنیداری از مقادیر تابع است؛ نه صدای طبیعی خود تابع.</p>
+</section>
+<section class="panel block">
+<div class="block-head"><span class="number">۰۳</span><h2 class="section-title">خوانش عددی</h2></div>
+<div class="stats"><div class="stat"><small>ریشه‌های تقریبی</small><strong id="roots">—</strong></div><div class="stat"><small>بیشینه‌ی نمونه‌ها</small><strong id="maximum">—</strong></div><div class="stat"><small>کمینه‌ی نمونه‌ها</small><strong id="minimum">—</strong></div><div class="stat"><small>بازه‌ی افقی</small><strong id="range">—</strong></div></div>
+<p class="hint">مقادیر با نمونه‌برداری عددی تخمین زده می‌شوند و لزوماً جواب دقیق تحلیلی نیستند.</p>
+</section>
+</aside>
 </div>
-<div class="footer">ساخته‌شده با HTML، CSS، JavaScript، Canvas و Web Audio API · برای پخش صدا روی دکمه شنیدن بزن</div>
+<footer class="footer"><span>HTML · CSS · JavaScript · Canvas · Web Audio API</span><span>برای پخش صدا، یک‌بار روی دکمه‌ی پخش بزن.</span></footer>
 </main>
 <script>
 "use strict";
-// تجزیه‌گر بازگشتی امن برای عبارت‌های ریاضی؛ بدون اجرای کد دلخواه کاربر
 function compile(source){
  const s=source.replace(/\s+/g,"").toLowerCase();let i=0;
  const funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,abs:Math.abs,log:Math.log,ln:Math.log,exp:Math.exp,floor:Math.floor,ceil:Math.ceil};
- function peek(){return s[i]||""}
- function eat(c){if(s[i]===c){i++;return true}return false}
- function number(){let start=i;while(/[0-9.]/.test(peek())&&peek())i++;if(start===i)throw Error("عدد نامعتبر");let n=Number(s.slice(start,i));if(!Number.isFinite(n))throw Error("عدد نامعتبر");return ()=>n}
- function primary(){
-  if(eat("+"))return primary();if(eat("-")){let a=primary();return x=>-a(x)}
-  if(eat("(")){let a=expr();if(!eat(")"))throw Error("پرانتز بسته نشده است");return a}
-  if(/[0-9.]/.test(peek()))return number();
-  if(/[a-z]/.test(peek())){let start=i;while(/[a-z]/.test(peek()))i++;let name=s.slice(start,i);
-   if(name==="x")return x=>x;if(name==="pi")return ()=>Math.PI;if(name==="e")return ()=>Math.E;
-   if(funcs[name]){if(!eat("("))throw Error("بعد از "+name+" پرانتز بگذار");let a=expr();if(!eat(")"))throw Error("پرانتز تابع بسته نشده است");return x=>funcs[name](a(x))}
-   throw Error("عبارت یا تابع ناشناخته: "+name)
-  }throw Error("عبارت را بررسی کن")
- }
+ function peek(){return s[i]||""}function eat(c){if(s[i]===c){i++;return true}return false}
+ function number(){let start=i;while(/[0-9.]/.test(peek())&&peek())i++;if(start===i)throw Error("عدد نامعتبر است");let n=Number(s.slice(start,i));if(!Number.isFinite(n))throw Error("عدد نامعتبر است");return ()=>n}
+ function primary(){if(eat("+"))return primary();if(eat("-")){let a=primary();return x=>-a(x)}if(eat("(")){let a=expr();if(!eat(")"))throw Error("پرانتز بسته نشده است");return a}if(/[0-9.]/.test(peek()))return number();if(/[a-z]/.test(peek())){let st=i;while(/[a-z]/.test(peek()))i++;let name=s.slice(st,i);if(name==="x")return x=>x;if(name==="pi")return ()=>Math.PI;if(name==="e")return ()=>Math.E;if(funcs[name]){if(!eat("("))throw Error("بعد از "+name+" پرانتز بگذار");let a=expr();if(!eat(")"))throw Error("پرانتز تابع بسته نشده است");return x=>funcs[name](a(x))}throw Error("تابع ناشناخته: "+name)}throw Error("عبارت ریاضی را بررسی کن")}
  function power(){let a=primary();if(eat("^")){let b=unary();return x=>Math.pow(a(x),b(x))}return a}
  function unary(){if(eat("+"))return unary();if(eat("-")){let a=unary();return x=>-a(x)}return power()}
- function term(){let a=unary();while(true){let op=peek();if(op==="*"||op==="/"){i++;let b=unary(),old=a;a=op==="*"?x=>old(x)*b(x):x=>old(x)/b(x)}else break}return a}
+ function term(){let a=unary();while(peek()==="*"||peek()==="/"){let op=s[i++],b=unary(),old=a;a=op==="*"?x=>old(x)*b(x):x=>old(x)/b(x)}return a}
  function expr(){let a=term();while(peek()==="+"||peek()==="-"){let op=s[i++],b=term(),old=a;a=op==="+"?x=>old(x)+b(x):x=>old(x)-b(x)}return a}
- const fn=expr();if(i!==s.length)throw Error("نحو عبارت درست نیست؛ ضرب را با * بنویس");return fn;
+ let fn=expr();if(i!==s.length)throw Error("ضرب را با * بنویس؛ مثل 2*x");return fn
 }
 const $=id=>document.getElementById(id),canvas=$("graph"),ctx=canvas.getContext("2d");
 let currentFn=x=>Math.sin(x),currentSamples=[],audioCtx=null,activeSource=null;
-function nice(v){if(!Number.isFinite(v))return "تعریف‌نشده";return Number(v.toFixed(3)).toString()}
-function sample(fn,a,b,n=1400){let arr=[];for(let j=0;j<=n;j++){let x=a+(b-a)*j/n,y;try{y=fn(x)}catch{y=NaN}if(!Number.isFinite(y)||Math.abs(y)>1e8)y=NaN;arr.push({x,y})}return arr}
-function drawGraph(){
- const a=Number($("xmin").value),b=Number($("xmax").value);if(!Number.isFinite(a)||!Number.isFinite(b)||a>=b){$("error").textContent="بازه محور x معتبر نیست.";return}
- try{currentFn=compile($("expression").value);currentSamples=sample(currentFn,a,b);$("error").textContent="";}catch(e){$("error").textContent=e.message;return}
- const vals=currentSamples.filter(p=>Number.isFinite(p.y)).map(p=>p.y);if(!vals.length){$("error").textContent="در این بازه مقدار قابل رسم پیدا نشد.";return}
- let ymin=Math.min(...vals),ymax=Math.max(...vals);if(ymin===ymax){ymin-=1;ymax+=1}let pad=(ymax-ymin)*.13;ymin-=pad;ymax+=pad;
- const w=canvas.width,h=canvas.height,L=65,R=22,T=25,B=55,pw=w-L-R,ph=h-T-B;
- const X=x=>L+(x-a)/(b-a)*pw,Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
- ctx.clearRect(0,0,w,h);ctx.fillStyle="#080e1b";ctx.fillRect(0,0,w,h);
- ctx.font="17px Tahoma";ctx.lineWidth=1;ctx.strokeStyle="#1d2b43";ctx.fillStyle="#8497b5";
- for(let k=0;k<=10;k++){let x=a+(b-a)*k/10,px=X(x);ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+ph);ctx.stroke();ctx.textAlign="center";ctx.fillText(nice(x),px,h-22)}
+let view={xmin:-10,xmax:10,ymin:-4,ymax:4,baseSpan:20};
+function nice(v){return Number.isFinite(v)?Number(v.toFixed(3)).toString():"—"}
+function sample(fn,a,b,n=1600){let out=[];for(let j=0;j<=n;j++){let x=a+(b-a)*j/n,y;try{y=fn(x)}catch{y=NaN}if(!Number.isFinite(y)||Math.abs(y)>1e9)y=NaN;out.push({x,y})}return out}
+function render(){
+ const a=view.xmin,b=view.xmax;if(!(a<b))return;
+ try{currentFn=compile($("expression").value);currentSamples=sample(currentFn,a,b)}catch(e){$("error").textContent=e.message;return}
+ $("error").textContent="";const valid=currentSamples.filter(p=>Number.isFinite(p.y));if(!valid.length){$("error").textContent="در این محدوده مقدار قابل رسم پیدا نشد.";return}
+ const ys=valid.map(p=>p.y),low=Math.min(...ys),high=Math.max(...ys);let ymin=view.ymin,ymax=view.ymax;
+ if(!Number.isFinite(ymin)||!Number.isFinite(ymax)||ymin>=ymax){ymin=low-(high-low||2)*.15;ymax=high+(high-low||2)*.15;view.ymin=ymin;view.ymax=ymax}
+ const w=canvas.width,h=canvas.height,L=74,R=24,T=28,B=62,pw=w-L-R,ph=h-T-B,X=x=>L+(x-a)/(b-a)*pw,Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#020402";ctx.fillRect(0,0,w,h);
+ ctx.font="17px Vazirmatn, sans-serif";ctx.lineWidth=1;ctx.strokeStyle="#172116";ctx.fillStyle="#73816e";
+ for(let k=0;k<=10;k++){let x=a+(b-a)*k/10,px=X(x);ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+ph);ctx.stroke();ctx.textAlign="center";ctx.fillText(nice(x),px,h-25)}
  for(let k=0;k<=8;k++){let y=ymin+(ymax-ymin)*k/8,py=Y(y);ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(L+pw,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(nice(y),L-10,py+5)}
- ctx.strokeStyle="#7e91ad";ctx.lineWidth=2;ctx.beginPath();if(a<=0&&b>=0){ctx.moveTo(X(0),T);ctx.lineTo(X(0),T+ph)}if(ymin<=0&&ymax>=0){ctx.moveTo(L,Y(0));ctx.lineTo(L+pw,Y(0))}ctx.stroke();
- ctx.strokeStyle="#62e6dc";ctx.lineWidth=4;ctx.shadowColor="#62e6dc";ctx.shadowBlur=10;ctx.beginPath();let started=false;
- currentSamples.forEach(p=>{if(!Number.isFinite(p.y)){started=false;return}if(!started){ctx.moveTo(X(p.x),Y(p.y));started=true}else ctx.lineTo(X(p.x),Y(p.y))});ctx.stroke();ctx.shadowBlur=0;
- updateStats(a,b,vals);
+ ctx.strokeStyle="#526047";ctx.lineWidth=2;ctx.beginPath();if(a<=0&&b>=0){ctx.moveTo(X(0),T);ctx.lineTo(X(0),T+ph)}if(ymin<=0&&ymax>=0){ctx.moveTo(L,Y(0));ctx.lineTo(L+pw,Y(0))}ctx.stroke();
+ ctx.strokeStyle="#b6ff00";ctx.lineWidth=4;ctx.shadowColor="#b6ff00";ctx.shadowBlur=12;ctx.beginPath();let started=false;currentSamples.forEach(p=>{if(!Number.isFinite(p.y)){started=false;return}if(!started){ctx.moveTo(X(p.x),Y(p.y));started=true}else ctx.lineTo(X(p.x),Y(p.y))});ctx.stroke();ctx.shadowBlur=0;
+ updateStats(a,b,ys);drawWave();$("zoomLevel").textContent=Math.round(view.baseSpan/(b-a)*100)+"%";$("viewLabel").textContent="x: "+nice(a)+" … "+nice(b);
 }
-function updateStats(a,b,vals){
- let roots=[];for(let j=1;j<currentSamples.length;j++){let p=currentSamples[j-1],q=currentSamples[j];if(Number.isFinite(p.y)&&Number.isFinite(q.y)&&p.y*q.y<=0&&Math.abs(p.y-q.y)<1e6){let x=p.x+(q.x-p.x)*(-p.y)/(q.y-p.y||1);if(!roots.length||Math.abs(x-roots[roots.length-1])>.03)roots.push(x)}}
- $("roots").textContent=roots.length?roots.slice(0,5).map(nice).join("، ")+(roots.length>5?" …":""):"پیدا نشد";
- $("maximum").textContent=nice(Math.max(...vals));$("minimum").textContent=nice(Math.min(...vals));$("range").textContent=nice(a)+" تا "+nice(b);
-}
-function drawWave(){
- const c=$("wave"),g=c.getContext("2d"),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle="#263653";g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle="#a78bfa";g.lineWidth=3;g.beginPath();for(let i=0;i<w;i++){let p=currentSamples[Math.floor(i/(w-1)*(currentSamples.length-1))],v=p&&Number.isFinite(p.y)?Math.tanh(p.y/4):0;let y=h/2-v*h*.38;if(i===0)g.moveTo(i,y);else g.lineTo(i,y)}g.stroke();
-}
-async function playSound(){
- stopSound();let a=Number($("xmin").value),b=Number($("xmax").value),duration=Math.max(1,Math.min(12,Number($("duration").value)||5)),volume=Math.max(.05,Math.min(1,Number($("volume").value)||.35));
- try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();
- const rate=audioCtx.sampleRate,length=Math.floor(rate*duration),buffer=audioCtx.createBuffer(1,length,rate),data=buffer.getChannelData(0),mode=$("soundMode").value;
- const soundSamples=sample(currentFn,a,b,Math.min(6000,length));let finite=soundSamples.filter(p=>Number.isFinite(p.y)).map(p=>p.y);let lo=Math.min(...finite),hi=Math.max(...finite);if(!Number.isFinite(lo)||hi===lo){lo=-1;hi=1}
- let phase=0;for(let n=0;n<length;n++){let t=n/(length-1),idx=Math.min(soundSamples.length-1,Math.floor(t*(soundSamples.length-1))),y=soundSamples[idx].y;if(!Number.isFinite(y))y=0;let norm=Math.max(-1,Math.min(1,(y-(lo+hi)/2)/(Math.max(.0001,(hi-lo)/2))));
- let amp=mode==="amplitude"?.08+.82*Math.abs(norm):.65;let freq=mode==="pitch"?220*Math.pow(2,norm*1.35):330;phase+=2*Math.PI*freq/rate;let fade=Math.min(1,n/(rate*.04),(length-n)/(rate*.08));data[n]=Math.sin(phase)*amp*volume*Math.max(0,fade)}
- activeSource=audioCtx.createBufferSource();let gain=audioCtx.createGain();gain.gain.value=1;activeSource.buffer=buffer;activeSource.connect(gain);gain.connect(audioCtx.destination);activeSource.onended=()=>{$("audioStatus").textContent="پخش تمام شد.";activeSource=null};activeSource.start();$("audioStatus").textContent="در حال پخش امضای صوتی تابع…";
- }catch(e){$("audioStatus").textContent="مرورگر اجازه پخش صدا نداد؛ دوباره روی دکمه بزن."}
-}
+function updateStats(a,b,ys){let roots=[];for(let j=1;j<currentSamples.length;j++){let p=currentSamples[j-1],q=currentSamples[j];if(Number.isFinite(p.y)&&Number.isFinite(q.y)&&p.y*q.y<=0){let x=p.x+(q.x-p.x)*(-p.y)/(q.y-p.y||1);if(!roots.length||Math.abs(x-roots[roots.length-1])>.03)roots.push(x)}}$("roots").textContent=roots.length?roots.slice(0,5).map(nice).join("، ")+(roots.length>5?" …":""):"پیدا نشد";$("maximum").textContent=nice(Math.max(...ys));$("minimum").textContent=nice(Math.min(...ys));$("range").textContent=nice(a)+" تا "+nice(b)}
+function drawWave(){let c=$("wave"),g=c.getContext("2d"),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle="#273322";g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle="#b6ff00";g.lineWidth=2;g.beginPath();currentSamples.forEach((p,i)=>{let v=Number.isFinite(p.y)?Math.tanh(p.y/4):0,y=h/2-v*h*.38,x=i/(currentSamples.length-1)*w;if(i===0)g.moveTo(x,y);else g.lineTo(x,y)});g.stroke()}
+function setXRange(a,b){let mid=(a+b)/2,span=b-a;view.xmin=mid-span/2;view.xmax=mid+span/2;view.ymin=NaN;view.ymax=NaN;render()}
+function zoom(factor,anchor){let a=view.xmin,b=view.xmax,at=anchor===undefined?(a+b)/2:anchor;let left=(at-a)*factor,right=(b-at)*factor;let na=at-left,nb=at+right;if(nb-na<1e-7||nb-na>1e9)return;view.xmin=na;view.xmax=nb;let yr=(view.ymax-view.ymin)*factor,ym=(view.ymax+view.ymin)/2;view.ymin=ym-yr/2;view.ymax=ym+yr/2;render()}
+function resetView(){let a=Number($("xmin").value),b=Number($("xmax").value);if(!Number.isFinite(a)||!Number.isFinite(b)||a>=b){$("error").textContent="بازه‌ی x معتبر نیست.";return}view={xmin:a,xmax:b,ymin:NaN,ymax:NaN,baseSpan:b-a};render()}
+function centerView(){let span=view.xmax-view.xmin;view.xmin=-span/2;view.xmax=span/2;let yspan=view.ymax-view.ymin;view.ymin=-yspan/2;view.ymax=yspan/2;render()}
+let drag=null;
+function pointerX(e){let r=canvas.getBoundingClientRect();return (e.clientX-r.left)/r.width*canvas.width}
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,xmin:view.xmin,xmax:view.xmax,ymin:view.ymin,ymax:view.ymax};canvas.setPointerCapture(e.pointerId);canvas.classList.add("dragging")});
+canvas.addEventListener("pointermove",e=>{if(!drag)return;let r=canvas.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*canvas.width,dy=(e.clientY-drag.y)/r.height*canvas.height;let L=74,R=24,T=28,B=62,pw=canvas.width-L-R,ph=canvas.height-T-B,xshift=-dx/pw*(drag.xmax-drag.xmin),yshift=dy/ph*(drag.ymax-drag.ymin);view.xmin=drag.xmin+xshift;view.xmax=drag.xmax+xshift;view.ymin=drag.ymin+yshift;view.ymax=drag.ymax+yshift;render()});
+function endDrag(){drag=null;canvas.classList.remove("dragging")}canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
+canvas.addEventListener("wheel",e=>{e.preventDefault();let r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*canvas.width,L=74,pw=canvas.width-98,anchor=view.xmin+(px-L)/pw*(view.xmax-view.xmin);zoom(e.deltaY<0?.82:1.22,anchor)},{passive:false});
+$("zoomIn").addEventListener("click",()=>zoom(.75));$("zoomOut").addEventListener("click",()=>zoom(1.33));$("fit").addEventListener("click",resetView);$("center").addEventListener("click",centerView);
+$("draw").addEventListener("click",resetView);$("reset").addEventListener("click",()=>{$("expression").value="sin(x)";$("xmin").value=-10;$("xmax").value=10;resetView()});
+document.querySelectorAll(".chip").forEach(el=>el.addEventListener("click",()=>{$("expression").value=el.dataset.f;resetView()}));
+["xmin","xmax","expression"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")resetView()}));
+async function playSound(){stopSound();let a=view.xmin,b=view.xmax,duration=Math.max(1,Math.min(12,Number($("duration").value)||5)),volume=Math.max(.05,Math.min(1,Number($("volume").value)||.35));try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();let rate=audioCtx.sampleRate,length=Math.floor(rate*duration),buffer=audioCtx.createBuffer(1,length,rate),data=buffer.getChannelData(0),mode=$("soundMode").value,samples=sample(currentFn,a,b,Math.min(6000,length)),finite=samples.filter(p=>Number.isFinite(p.y)).map(p=>p.y),lo=Math.min(...finite),hi=Math.max(...finite);if(!Number.isFinite(lo)||hi===lo){lo=-1;hi=1}let phase=0;for(let n=0;n<length;n++){let t=n/(length-1),p=samples[Math.floor(t*(samples.length-1))],y=p&&Number.isFinite(p.y)?p.y:0,norm=Math.max(-1,Math.min(1,(y-(lo+hi)/2)/(Math.max(.0001,(hi-lo)/2)))),amp=mode==="amplitude"?.08+.82*Math.abs(norm):.65,freq=mode==="pitch"?220*Math.pow(2,norm*1.35):330;phase+=2*Math.PI*freq/rate;let fade=Math.min(1,n/(rate*.04),(length-n)/(rate*.08));data[n]=Math.sin(phase)*amp*volume*Math.max(0,fade)}activeSource=audioCtx.createBufferSource();let gain=audioCtx.createGain();gain.gain.value=1;activeSource.buffer=buffer;activeSource.connect(gain);gain.connect(audioCtx.destination);activeSource.onended=()=>{ $("audioStatus").textContent="پخش تمام شد.";activeSource=null};activeSource.start();$("audioStatus").textContent="در حال پخش امضای صوتی تابع…"}catch(e){$("audioStatus").textContent="پخش صدا در این مرورگر ممکن نشد."}}
 function stopSound(){if(activeSource){try{activeSource.stop()}catch{}activeSource.disconnect();activeSource=null}$("audioStatus").textContent="پخش متوقف شد."}
-$("draw").addEventListener("click",()=>{drawGraph();drawWave()});$("play").addEventListener("click",playSound);$("stop").addEventListener("click",stopSound);
-$("reset").addEventListener("click",()=>{$("expression").value="sin(x)";$("xmin").value=-10;$("xmax").value=10;drawGraph();drawWave()});
-document.querySelectorAll(".chip").forEach(el=>el.addEventListener("click",()=>{$("expression").value=el.dataset.f;drawGraph();drawWave()}));
-["xmin","xmax","expression"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){drawGraph();drawWave()}}));
-drawGraph();drawWave();
+$("play").addEventListener("click",playSound);$("stop").addEventListener("click",stopSound);
+resetView();
 </script>
-</body>
-</html>
+</body></html>
