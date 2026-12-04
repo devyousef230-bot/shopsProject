@@ -1,1 +1,129 @@
-
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1c">
+<title>آزمایشگاه صدا و نمودار توابع</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1c;--panel:#111a2d;--line:#253451;--muted:#9aabc5;--cyan:#62e6dc;--violet:#a78bfa;--pink:#fb83bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2850 0,transparent 42%),var(--bg);color:#eef4ff;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.hero{text-align:center;margin:10px auto 28px}.eyebrow{color:var(--cyan);font-size:13px;letter-spacing:1px}.hero h1{font-size:clamp(25px,4vw,42px);line-height:1.4;margin:8px 0}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(280px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,#141f35,#0f1729);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0003}.panel h2{font-size:18px;margin:0 0 14px}.graph-panel{grid-row:span 2}.canvas-wrap{position:relative;background:#080e1b;border:1px solid #263653;border-radius:14px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1.65;touch-action:pan-y}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;background:var(--cyan)}
+label{display:block;color:#cbd7eb;font-size:13px;margin:10px 0 6px}input,select{width:100%;background:#091224;border:1px solid #344765;border-radius:10px;padding:12px;color:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:11px;padding:10px 16px;font:inherit;font-weight:bold;cursor:pointer;background:var(--cyan);color:#07141b}button.secondary{background:#263653;color:#e8f0ff}button.pink{background:var(--pink);color:#25101b}button:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:12px;color:var(--muted);margin-top:8px}.examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{font-size:12px;padding:5px 10px;border:1px solid #344765;border-radius:20px;color:#c8d7ed;cursor:pointer;background:#111d31}.chip:hover{border-color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0b1425;border:1px solid #263653;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:15px;direction:ltr;display:block;text-align:right;overflow-wrap:anywhere}.sound-wave{width:100%;height:72px;background:#091224;border-radius:12px;border:1px solid #263653;margin-top:12px}.sound-note{color:var(--muted);font-size:12px;margin:8px 0 0}.status{min-height:25px;color:#ffb6ca;font-size:12px;margin-top:8px}.footer{text-align:center;color:#72829d;font-size:11px;margin-top:24px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.graph-panel{grid-row:auto}.wrap{padding:18px 12px 40px}.panel{padding:16px}}@media(max-width:420px){.row{grid-template-columns:1fr}.canvas-wrap canvas{aspect-ratio:1.15}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><div class="eyebrow">MATH × SOUND LAB</div><h1>آزمایشگاه شنیداری توابع</h1><p>تابع را بنویس، نمودارش را ببین و امضای صوتی‌اش را بشنو!</p></header>
+<div class="layout">
+<section class="panel graph-panel">
+<h2>نمودار تابع</h2>
+<div class="canvas-wrap"><canvas id="graph" width="1000" height="610" aria-label="نمودار تابع"></canvas></div>
+<div class="legend"><span><i class="dot"></i>نمودار تابع</span><span>خطوط کم‌رنگ: شبکه مختصات</span></div>
+<div class="hint">برای دیدن بخش‌های دیگر نمودار، بازه محور x را تغییر بده.</div>
+</section>
+<section class="panel">
+<h2>۱. تابع خودت را وارد کن</h2>
+<label for="expression">f(x) =</label><input id="expression" value="sin(x)" autocomplete="off" spellcheck="false" dir="ltr">
+<div class="row"><div><label for="xmin">شروع محور x</label><input id="xmin" type="number" value="-10" step="1" dir="ltr"></div><div><label for="xmax">پایان محور x</label><input id="xmax" type="number" value="10" step="1" dir="ltr"></div></div>
+<div class="actions"><button id="draw">رسم تابع</button><button class="secondary" id="reset">بازنشانی</button></div>
+<div class="examples"><span class="chip" data-f="x^2">x²</span><span class="chip" data-f="sin(x)">sin(x)</span><span class="chip" data-f="cos(x)">cos(x)</span><span class="chip" data-f="2*x+3">2x + 3</span><span class="chip" data-f="x^3-3*x">x³ − 3x</span><span class="chip" data-f="sqrt(abs(x))">√|x|</span></div>
+<div class="status" id="error" role="status"></div>
+</section>
+<section class="panel">
+<h2>۲. صدای تابع</h2>
+<label for="soundMode">روش تبدیل نمودار به صدا</label><select id="soundMode"><option value="pitch">مقدار تابع ← زیر و بمی صدا</option><option value="amplitude">مقدار تابع ← بلندی صدا</option></select>
+<div class="row"><div><label for="duration">مدت صدا (ثانیه)</label><input id="duration" type="number" min="1" max="12" value="5"></div><div><label for="volume">بلندی صدا</label><input id="volume" type="number" min="0.05" max="1" step="0.05" value="0.35"></div></div>
+<div class="actions"><button class="pink" id="play">▶ شنیدن تابع</button><button class="secondary" id="stop">■ توقف</button></div>
+<canvas class="sound-wave" id="wave" width="900" height="120"></canvas>
+<p class="sound-note">در حالت زیر و بمی، بالا و پایین رفتن نمودار به تغییر فرکانس شنیداری تبدیل می‌شود. در حالت بلندی، مقدار تابع شدت موج را تغییر می‌دهد.</p>
+<div class="status" id="audioStatus"></div>
+</section>
+<section class="panel">
+<h2>۳. ویژگی‌های پیدا شده</h2>
+<div class="stats">
+<div class="stat"><small>ریشه‌های تقریبی در بازه</small><strong id="roots">—</strong></div>
+<div class="stat"><small>بیشترین مقدار نمونه‌برداری</small><strong id="maximum">—</strong></div>
+<div class="stat"><small>کمترین مقدار نمونه‌برداری</small><strong id="minimum">—</strong></div>
+<div class="stat"><small>دامنه x</small><strong id="range">—</strong></div>
+</div>
+<p class="sound-note">ویژگی‌ها با نمونه‌برداری عددی تخمین زده می‌شوند؛ بنابراین ممکن است ریشه‌ها یا اکسترمم‌های دقیق همه توابع پیدا نشوند.</p>
+</section>
+</div>
+<div class="footer">ساخته‌شده با HTML، CSS، JavaScript، Canvas و Web Audio API · برای پخش صدا روی دکمه شنیدن بزن</div>
+</main>
+<script>
+"use strict";
+// تجزیه‌گر بازگشتی امن برای عبارت‌های ریاضی؛ بدون اجرای کد دلخواه کاربر
+function compile(source){
+ const s=source.replace(/\s+/g,"").toLowerCase();let i=0;
+ const funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,abs:Math.abs,log:Math.log,ln:Math.log,exp:Math.exp,floor:Math.floor,ceil:Math.ceil};
+ function peek(){return s[i]||""}
+ function eat(c){if(s[i]===c){i++;return true}return false}
+ function number(){let start=i;while(/[0-9.]/.test(peek())&&peek())i++;if(start===i)throw Error("عدد نامعتبر");let n=Number(s.slice(start,i));if(!Number.isFinite(n))throw Error("عدد نامعتبر");return ()=>n}
+ function primary(){
+  if(eat("+"))return primary();if(eat("-")){let a=primary();return x=>-a(x)}
+  if(eat("(")){let a=expr();if(!eat(")"))throw Error("پرانتز بسته نشده است");return a}
+  if(/[0-9.]/.test(peek()))return number();
+  if(/[a-z]/.test(peek())){let start=i;while(/[a-z]/.test(peek()))i++;let name=s.slice(start,i);
+   if(name==="x")return x=>x;if(name==="pi")return ()=>Math.PI;if(name==="e")return ()=>Math.E;
+   if(funcs[name]){if(!eat("("))throw Error("بعد از "+name+" پرانتز بگذار");let a=expr();if(!eat(")"))throw Error("پرانتز تابع بسته نشده است");return x=>funcs[name](a(x))}
+   throw Error("عبارت یا تابع ناشناخته: "+name)
+  }throw Error("عبارت را بررسی کن")
+ }
+ function power(){let a=primary();if(eat("^")){let b=unary();return x=>Math.pow(a(x),b(x))}return a}
+ function unary(){if(eat("+"))return unary();if(eat("-")){let a=unary();return x=>-a(x)}return power()}
+ function term(){let a=unary();while(true){let op=peek();if(op==="*"||op==="/"){i++;let b=unary(),old=a;a=op==="*"?x=>old(x)*b(x):x=>old(x)/b(x)}else break}return a}
+ function expr(){let a=term();while(peek()==="+"||peek()==="-"){let op=s[i++],b=term(),old=a;a=op==="+"?x=>old(x)+b(x):x=>old(x)-b(x)}return a}
+ const fn=expr();if(i!==s.length)throw Error("نحو عبارت درست نیست؛ ضرب را با * بنویس");return fn;
+}
+const $=id=>document.getElementById(id),canvas=$("graph"),ctx=canvas.getContext("2d");
+let currentFn=x=>Math.sin(x),currentSamples=[],audioCtx=null,activeSource=null;
+function nice(v){if(!Number.isFinite(v))return "تعریف‌نشده";return Number(v.toFixed(3)).toString()}
+function sample(fn,a,b,n=1400){let arr=[];for(let j=0;j<=n;j++){let x=a+(b-a)*j/n,y;try{y=fn(x)}catch{y=NaN}if(!Number.isFinite(y)||Math.abs(y)>1e8)y=NaN;arr.push({x,y})}return arr}
+function drawGraph(){
+ const a=Number($("xmin").value),b=Number($("xmax").value);if(!Number.isFinite(a)||!Number.isFinite(b)||a>=b){$("error").textContent="بازه محور x معتبر نیست.";return}
+ try{currentFn=compile($("expression").value);currentSamples=sample(currentFn,a,b);$("error").textContent="";}catch(e){$("error").textContent=e.message;return}
+ const vals=currentSamples.filter(p=>Number.isFinite(p.y)).map(p=>p.y);if(!vals.length){$("error").textContent="در این بازه مقدار قابل رسم پیدا نشد.";return}
+ let ymin=Math.min(...vals),ymax=Math.max(...vals);if(ymin===ymax){ymin-=1;ymax+=1}let pad=(ymax-ymin)*.13;ymin-=pad;ymax+=pad;
+ const w=canvas.width,h=canvas.height,L=65,R=22,T=25,B=55,pw=w-L-R,ph=h-T-B;
+ const X=x=>L+(x-a)/(b-a)*pw,Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#080e1b";ctx.fillRect(0,0,w,h);
+ ctx.font="17px Tahoma";ctx.lineWidth=1;ctx.strokeStyle="#1d2b43";ctx.fillStyle="#8497b5";
+ for(let k=0;k<=10;k++){let x=a+(b-a)*k/10,px=X(x);ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+ph);ctx.stroke();ctx.textAlign="center";ctx.fillText(nice(x),px,h-22)}
+ for(let k=0;k<=8;k++){let y=ymin+(ymax-ymin)*k/8,py=Y(y);ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(L+pw,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(nice(y),L-10,py+5)}
+ ctx.strokeStyle="#7e91ad";ctx.lineWidth=2;ctx.beginPath();if(a<=0&&b>=0){ctx.moveTo(X(0),T);ctx.lineTo(X(0),T+ph)}if(ymin<=0&&ymax>=0){ctx.moveTo(L,Y(0));ctx.lineTo(L+pw,Y(0))}ctx.stroke();
+ ctx.strokeStyle="#62e6dc";ctx.lineWidth=4;ctx.shadowColor="#62e6dc";ctx.shadowBlur=10;ctx.beginPath();let started=false;
+ currentSamples.forEach(p=>{if(!Number.isFinite(p.y)){started=false;return}if(!started){ctx.moveTo(X(p.x),Y(p.y));started=true}else ctx.lineTo(X(p.x),Y(p.y))});ctx.stroke();ctx.shadowBlur=0;
+ updateStats(a,b,vals);
+}
+function updateStats(a,b,vals){
+ let roots=[];for(let j=1;j<currentSamples.length;j++){let p=currentSamples[j-1],q=currentSamples[j];if(Number.isFinite(p.y)&&Number.isFinite(q.y)&&p.y*q.y<=0&&Math.abs(p.y-q.y)<1e6){let x=p.x+(q.x-p.x)*(-p.y)/(q.y-p.y||1);if(!roots.length||Math.abs(x-roots[roots.length-1])>.03)roots.push(x)}}
+ $("roots").textContent=roots.length?roots.slice(0,5).map(nice).join("، ")+(roots.length>5?" …":""):"پیدا نشد";
+ $("maximum").textContent=nice(Math.max(...vals));$("minimum").textContent=nice(Math.min(...vals));$("range").textContent=nice(a)+" تا "+nice(b);
+}
+function drawWave(){
+ const c=$("wave"),g=c.getContext("2d"),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle="#263653";g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle="#a78bfa";g.lineWidth=3;g.beginPath();for(let i=0;i<w;i++){let p=currentSamples[Math.floor(i/(w-1)*(currentSamples.length-1))],v=p&&Number.isFinite(p.y)?Math.tanh(p.y/4):0;let y=h/2-v*h*.38;if(i===0)g.moveTo(i,y);else g.lineTo(i,y)}g.stroke();
+}
+async function playSound(){
+ stopSound();let a=Number($("xmin").value),b=Number($("xmax").value),duration=Math.max(1,Math.min(12,Number($("duration").value)||5)),volume=Math.max(.05,Math.min(1,Number($("volume").value)||.35));
+ try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();
+ const rate=audioCtx.sampleRate,length=Math.floor(rate*duration),buffer=audioCtx.createBuffer(1,length,rate),data=buffer.getChannelData(0),mode=$("soundMode").value;
+ const soundSamples=sample(currentFn,a,b,Math.min(6000,length));let finite=soundSamples.filter(p=>Number.isFinite(p.y)).map(p=>p.y);let lo=Math.min(...finite),hi=Math.max(...finite);if(!Number.isFinite(lo)||hi===lo){lo=-1;hi=1}
+ let phase=0;for(let n=0;n<length;n++){let t=n/(length-1),idx=Math.min(soundSamples.length-1,Math.floor(t*(soundSamples.length-1))),y=soundSamples[idx].y;if(!Number.isFinite(y))y=0;let norm=Math.max(-1,Math.min(1,(y-(lo+hi)/2)/(Math.max(.0001,(hi-lo)/2))));
+ let amp=mode==="amplitude"?.08+.82*Math.abs(norm):.65;let freq=mode==="pitch"?220*Math.pow(2,norm*1.35):330;phase+=2*Math.PI*freq/rate;let fade=Math.min(1,n/(rate*.04),(length-n)/(rate*.08));data[n]=Math.sin(phase)*amp*volume*Math.max(0,fade)}
+ activeSource=audioCtx.createBufferSource();let gain=audioCtx.createGain();gain.gain.value=1;activeSource.buffer=buffer;activeSource.connect(gain);gain.connect(audioCtx.destination);activeSource.onended=()=>{$("audioStatus").textContent="پخش تمام شد.";activeSource=null};activeSource.start();$("audioStatus").textContent="در حال پخش امضای صوتی تابع…";
+ }catch(e){$("audioStatus").textContent="مرورگر اجازه پخش صدا نداد؛ دوباره روی دکمه بزن."}
+}
+function stopSound(){if(activeSource){try{activeSource.stop()}catch{}activeSource.disconnect();activeSource=null}$("audioStatus").textContent="پخش متوقف شد."}
+$("draw").addEventListener("click",()=>{drawGraph();drawWave()});$("play").addEventListener("click",playSound);$("stop").addEventListener("click",stopSound);
+$("reset").addEventListener("click",()=>{$("expression").value="sin(x)";$("xmin").value=-10;$("xmax").value=10;drawGraph();drawWave()});
+document.querySelectorAll(".chip").forEach(el=>el.addEventListener("click",()=>{$("expression").value=el.dataset.f;drawGraph();drawWave()}));
+["xmin","xmax","expression"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){drawGraph();drawWave()}}));
+drawGraph();drawWave();
+</script>
+</body>
+</html>
